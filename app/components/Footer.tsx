@@ -1,0 +1,106 @@
+import { DOCTOR_PROFILE } from "../lib/clinic-data";
+import { BrandMark, MailIcon, MapPinIcon, PhoneIcon } from "./Icons";
+
+export default function Footer() {
+  return (
+    <footer className="bg-[#10241b] text-[#e5e9e6]">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3">
+              <BrandMark className="h-10 w-10" />
+              <div>
+                <p className="font-display text-lg font-semibold text-white">
+                  {DOCTOR_PROFILE.name}
+                </p>
+                <p className="text-xs text-[#e8be6b]">{DOCTOR_PROFILE.credentials}</p>
+              </div>
+            </div>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#bdd0c4]">
+              Specialist livestock veterinary medicine, bovine artificial insemination, ultrasound pregnancy diagnostics, and herd care across Adamawa State, Nigeria.
+            </p>
+          </div>
+
+          <div className="md:col-span-3">
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#e8be6b] uppercase">
+              Quick Links
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm text-[#cfe0d5]">
+              <li>
+                <a href="#services" className="hover:text-white">
+                  Livestock Services
+                </a>
+              </li>
+              <li>
+                <a href="#breeding" className="hover:text-white">
+                  Cow Breeding Protocol
+                </a>
+              </li>
+              <li>
+                <a href="#proof" className="hover:text-white">
+                  Photo &amp; Video Proof
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="hover:text-white">
+                  About Dr. Yusuf
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="hover:text-white">
+                  Book Farm Visit
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#e8be6b] uppercase">
+              Direct Contacts
+            </h3>
+            <ul className="mt-3 space-y-2.5 text-sm text-[#cfe0d5]">
+              <li>
+                <a
+                  href={`tel:${DOCTOR_PROFILE.primaryPhone.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-2 hover:text-white"
+                >
+                  <PhoneIcon className="h-4 w-4 text-[#e8be6b]" />
+                  {DOCTOR_PROFILE.primaryPhone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${DOCTOR_PROFILE.primaryEmail}`}
+                  className="inline-flex items-center gap-2 hover:text-white"
+                >
+                  <MailIcon className="h-4 w-4 text-[#e8be6b]" />
+                  {DOCTOR_PROFILE.primaryEmail}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${DOCTOR_PROFILE.breedingEmail}`}
+                  className="inline-flex items-center gap-2 hover:text-white"
+                >
+                  <MailIcon className="h-4 w-4 text-[#e8be6b]" />
+                  {DOCTOR_PROFILE.breedingEmail}
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#e8be6b]" />
+                <span>{DOCTOR_PROFILE.address}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#9cb4a6] sm:flex-row sm:items-center">
+          <p>
+            © 2026 {DOCTOR_PROFILE.name} Veterinary Practice • Adamawa State, Nigeria.
+          </p>
+          <p>Languages: {DOCTOR_PROFILE.languages.join(" • ")}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
