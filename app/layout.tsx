@@ -3,9 +3,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title:
-    "Salihu Veterinary & Livestock Agency | Cow Breeding & Cattle Care — Adamawa State, Nigeria",
+    "Durol Cattle & Genetics | Cow Breeding & Cattle Care — Adamawa State, Nigeria",
   description:
-    "Multidisciplinary livestock veterinary agency founded by Dr. Yusuf Salihu in Adamawa State, Nigeria. Specialist cow breeding, artificial insemination, ultrasound pregnancy scans, bovine surgery, and herd vaccination across Yola, Mubi, Numan, and Ganye.",
+    "Durol Cattle & Genetics is a multidisciplinary livestock veterinary agency founded by Dr. Yusuf Salihu in Adamawa State, Nigeria. Specialist cow breeding, artificial insemination, ultrasound pregnancy scans, bovine surgery, and herd vaccination across Yola, Mubi, Numan, and Ganye.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

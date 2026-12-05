@@ -53,8 +53,8 @@ export interface ProfessionalProfile {
 }
 
 export const AGENCY_PROFILE = {
-  name: "Salihu Veterinary & Livestock Agency",
-  shortName: "Salihu Vet Agency",
+  name: "Durol Cattle & Genetics",
+  shortName: "Durol Cattle & Genetics",
   tagline: "Bovine Breeding, Herd Health & Mobile Ranch Care",
   location: "Adamawa State, Nigeria",
   headquarters:
@@ -63,8 +63,8 @@ export const AGENCY_PROFILE = {
   dispatchPhoneRaw: "2348034007210",
   emergencyPhone: "+234 809 745 3120",
   emergencyPhoneRaw: "2348097453120",
-  generalEmail: "contact@salihuvetadamawa.ng",
-  breedingEmail: "breeding@salihuvetadamawa.ng",
+  generalEmail: "contact@durolcattle.ng",
+  breedingEmail: "breeding@durolcattle.ng",
   hours: "Mon – Sat: 7:00 AM – 6:00 PM WAT (24/7 Emergency Calving & Ranch Dispatch)",
   languages: ["English", "Hausa", "Fulfulde"],
   lgasServed: [
@@ -86,11 +86,11 @@ export const PROFESSIONALS: ProfessionalProfile[] = [
     role: "Founder & Lead Bovine Reproduction Specialist",
     isLead: true,
     specialtySummary: "Cow Breeding, Artificial Insemination & Ultrasound",
-    bio: "Founder of Salihu Veterinary & Livestock Agency. Dr. Yusuf leads timed Artificial Insemination programs, estrus synchronization, 35-day portable ultrasound pregnancy verification, and breeding soundness audits across Adamawa State.",
+    bio: "Founder of Durol Cattle & Genetics. Dr. Yusuf leads timed Artificial Insemination programs, estrus synchronization, 35-day portable ultrasound pregnancy verification, and breeding soundness audits across Adamawa State.",
     photoSrc: "/images/dr-yusuf-portrait.jpg",
     phone: "+234 803 412 8950",
     phoneRaw: "2348034128950",
-    email: "dr.yusuf@salihuvetadamawa.ng",
+    email: "dr.yusuf@durolcattle.ng",
     zones: ["Yola North & South", "Girei", "Fufore", "Mayo-Belwa"],
     languages: ["English", "Hausa", "Fulfulde"],
     focusAreas: [
@@ -109,7 +109,7 @@ export const PROFESSIONALS: ProfessionalProfile[] = [
     photoSrc: "/images/dr-amina-portrait.jpg",
     phone: "+234 806 529 1408",
     phoneRaw: "2348065291408",
-    email: "dr.amina@salihuvetadamawa.ng",
+    email: "dr.amina@durolcattle.ng",
     zones: ["Song", "Gombi", "Hong", "Girei"],
     languages: ["English", "Hausa", "Fulfulde"],
     focusAreas: [
@@ -128,7 +128,7 @@ export const PROFESSIONALS: ProfessionalProfile[] = [
     photoSrc: "/images/dr-ibrahim-portrait.jpg",
     phone: "+234 809 745 3120",
     phoneRaw: "2348097453120",
-    email: "dr.ibrahim@salihuvetadamawa.ng",
+    email: "dr.ibrahim@durolcattle.ng",
     zones: ["Numan & Demsa", "Ganye & Jada", "Mubi North & South"],
     languages: ["English", "Hausa"],
     focusAreas: [
@@ -147,7 +147,7 @@ export const PROFESSIONALS: ProfessionalProfile[] = [
     photoSrc: "/images/sadiq-umar-portrait.jpg",
     phone: "+234 812 308 6641",
     phoneRaw: "2348123086641",
-    email: "sadiq.umar@salihuvetadamawa.ng",
+    email: "sadiq.umar@durolcattle.ng",
     zones: ["Yola Corridor", "Fufore", "Mayo-Belwa"],
     languages: ["Hausa", "Fulfulde", "English"],
     focusAreas: [
