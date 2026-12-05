@@ -3,7 +3,7 @@ import Hero from "./components/Hero";
 import ServicesSection from "./components/ServicesSection";
 import BreedingProtocol from "./components/BreedingProtocol";
 import ProofGallery from "./components/ProofGallery";
-import AboutDoctor from "./components/AboutDoctor";
+import ProfessionalsSection from "./components/ProfessionalsSection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 
@@ -16,7 +16,7 @@ export default function Home() {
         <ServicesSection />
         <BreedingProtocol />
         <ProofGallery />
-        <AboutDoctor />
+        <ProfessionalsSection />
         <ContactSection />
       </main>
       <Footer />

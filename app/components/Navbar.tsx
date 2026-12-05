@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { BrandMark, PhoneIcon, CloseIcon } from "./Icons";
-import { DOCTOR_PROFILE } from "../lib/clinic-data";
+import { AGENCY_PROFILE } from "../lib/clinic-data";
 
 const NAV_LINKS = [
   { href: "#services", label: "Services" },
   { href: "#breeding", label: "Cow Breeding" },
   { href: "#proof", label: "Proof Gallery" },
-  { href: "#about", label: "Dr. Yusuf" },
-  { href: "#contact", label: "Contacts" },
+  { href: "#professionals", label: "Professionals" },
+  { href: "#contact", label: "Contact Agency" },
 ];
 
 export default function Navbar() {
@@ -22,10 +22,10 @@ export default function Navbar() {
           <BrandMark className="h-10 w-10 shrink-0" />
           <div>
             <span className="font-display block text-base font-semibold tracking-tight text-[#143326] sm:text-lg">
-              {DOCTOR_PROFILE.name}
+              {AGENCY_PROFILE.shortName}
             </span>
             <span className="block text-[11px] font-medium tracking-wide text-[#526058] uppercase">
-              Livestock &amp; Bovine Vet • Adamawa
+              Livestock &amp; Bovine Care • Adamawa
             </span>
           </div>
         </a>
@@ -44,17 +44,17 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href={`tel:${DOCTOR_PROFILE.primaryPhone.replace(/\s+/g, "")}`}
+            href={`tel:${AGENCY_PROFILE.dispatchPhone.replace(/\s+/g, "")}`}
             className="inline-flex items-center gap-2 rounded-full border border-[#cfc6b4] bg-white px-3.5 py-2 text-xs font-semibold text-[#143326] transition-colors hover:border-[#143326]"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-[#c2882b]" />
-            {DOCTOR_PROFILE.primaryPhone}
+            {AGENCY_PROFILE.dispatchPhone}
           </a>
           <a
             href="#contact"
             className="rounded-full bg-[#143326] px-4 py-2 text-sm font-semibold text-[#f7f5ef] shadow-sm transition-colors hover:bg-[#1f4d3a]"
           >
-            Book Farm Visit
+            Book Agency Dispatch
           </a>
         </div>
 
@@ -90,18 +90,18 @@ export default function Navbar() {
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-[#dfd8ca] pt-3">
               <a
-                href={`tel:${DOCTOR_PROFILE.primaryPhone.replace(/\s+/g, "")}`}
+                href={`tel:${AGENCY_PROFILE.dispatchPhone.replace(/\s+/g, "")}`}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cfc6b4] bg-white px-4 py-2.5 text-sm font-semibold text-[#143326]"
               >
                 <PhoneIcon className="h-4 w-4 text-[#c2882b]" />
-                Call {DOCTOR_PROFILE.primaryPhone}
+                Agency Desk: {AGENCY_PROFILE.dispatchPhone}
               </a>
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
                 className="rounded-full bg-[#143326] px-4 py-2.5 text-center text-sm font-semibold text-[#f7f5ef]"
               >
-                Book Farm Visit
+                Book Agency Dispatch
               </a>
             </div>
           </div>

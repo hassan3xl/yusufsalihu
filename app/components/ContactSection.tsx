@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { DOCTOR_PROFILE } from "../lib/clinic-data";
+import { AGENCY_PROFILE, PROFESSIONALS } from "../lib/clinic-data";
 import { CheckIcon, CopyIcon, MailIcon, MapPinIcon, PhoneIcon } from "./Icons";
 
 interface FormState {
@@ -11,6 +11,7 @@ interface FormState {
   lga: string;
   service: string;
   herdSize: string;
+  preferredSpecialist: string;
   notes: string;
 }
 
@@ -21,6 +22,7 @@ const INITIAL_FORM: FormState = {
   lga: "Yola North / Jimeta",
   service: "Cow Breeding & Artificial Insemination",
   herdSize: "10 – 30 Cattle",
+  preferredSpecialist: "Agency Dispatch — Next Available Specialist",
   notes: "",
 };
 
@@ -60,72 +62,77 @@ export default function ContactSection() {
 
   const buildBookingMessage = (data: FormState) =>
     [
-      `Hello Dr. Yusuf Salihu,`,
-      `I would like to book a livestock veterinary consultation:`,
-      `- Name: ${data.ownerName}`,
-      `- Phone/WhatsApp: ${data.phone}`,
+      `Hello ${AGENCY_PROFILE.name},`,
+      `I would like to book an agency livestock veterinary dispatch:`,
+      `- Name / Ranch: ${data.ownerName}`,
+      `- Phone / WhatsApp: ${data.phone}`,
       data.email ? `- Email: ${data.email}` : null,
       `- Location (Adamawa): ${data.lga}`,
       `- Service Needed: ${data.service}`,
       `- Herd Size: ${data.herdSize}`,
+      `- Routing: ${data.preferredSpecialist}`,
       data.notes ? `- Notes: ${data.notes}` : null,
     ]
       .filter(Boolean)
       .join("\n");
 
   const whatsappHref = submitted
-    ? `https://wa.me/${DOCTOR_PROFILE.primaryPhoneRaw}?text=${encodeURIComponent(
+    ? `https://wa.me/${AGENCY_PROFILE.dispatchPhoneRaw}?text=${encodeURIComponent(
         buildBookingMessage(submitted)
       )}`
-    : `https://wa.me/${DOCTOR_PROFILE.primaryPhoneRaw}`;
+    : `https://wa.me/${AGENCY_PROFILE.dispatchPhoneRaw}`;
 
   const mailtoHref = submitted
-    ? `mailto:${DOCTOR_PROFILE.primaryEmail}?subject=${encodeURIComponent(
-        `Farm Visit Request: ${submitted.service} (${submitted.lga})`
+    ? `mailto:${AGENCY_PROFILE.generalEmail}?subject=${encodeURIComponent(
+        `Agency Dispatch Request: ${submitted.service} (${submitted.lga})`
       )}&body=${encodeURIComponent(buildBookingMessage(submitted))}`
-    : `mailto:${DOCTOR_PROFILE.primaryEmail}`;
+    : `mailto:${AGENCY_PROFILE.generalEmail}`;
 
   return (
     <section id="contact" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-xs font-semibold tracking-widest text-[#c2882b] uppercase">
-            Direct Contacts &amp; Farm Dispatch
+            Agency Central Dispatch &amp; Contacts
           </p>
           <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#143326] sm:text-4xl">
-            Contact Dr. Yusuf Salihu in Adamawa State
+            Contact {AGENCY_PROFILE.name}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#49574f] sm:text-base">
-            Reach out directly by phone, WhatsApp, or email to schedule cow breeding, herd ultrasound checks, sire soundness exams, or urgent calving support anywhere in Adamawa State.
+            Reach our central agency desk for coordinated cow breeding campaigns, multi-vet herd visits, or 24/7 emergency calving dispatch anywhere in Adamawa State. Looking for a specific doctor? Direct individual contacts are also listed in our{" "}
+            <a href="#professionals" className="font-semibold text-[#143326] underline underline-offset-4">
+              Professionals roster
+            </a>
+            .
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Contact Details Column */}
+          {/* Agency-Wide Contact Details Column */}
           <div className="space-y-4 lg:col-span-5">
             <div className="rounded-2xl border border-[#143326] bg-[#143326] p-6 text-[#f7f5ef] shadow-md">
               <p className="font-mono text-xs font-semibold tracking-wider text-[#f2cb7e] uppercase">
-                Phone &amp; WhatsApp Lines
+                Agency Phone &amp; WhatsApp Desk
               </p>
 
               <div className="mt-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 p-3.5">
                   <div>
-                    <p className="text-xs text-[#cfe0d5]">Primary Clinic &amp; WhatsApp</p>
+                    <p className="text-xs text-[#cfe0d5]">Central Agency Dispatch &amp; WhatsApp</p>
                     <a
-                      href={`tel:${DOCTOR_PROFILE.primaryPhone.replace(/\s+/g, "")}`}
+                      href={`tel:${AGENCY_PROFILE.dispatchPhone.replace(/\s+/g, "")}`}
                       className="mt-0.5 inline-flex items-center gap-2 font-mono text-base font-semibold text-white hover:underline"
                     >
                       <PhoneIcon className="h-4 w-4 text-[#f2cb7e]" />
-                      {DOCTOR_PROFILE.primaryPhone}
+                      {AGENCY_PROFILE.dispatchPhone}
                     </a>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy("phone1", DOCTOR_PROFILE.primaryPhone)}
+                    onClick={() => handleCopy("agency-phone1", AGENCY_PROFILE.dispatchPhone)}
                     className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-white/25"
                   >
-                    {copiedKey === "phone1" ? (
+                    {copiedKey === "agency-phone1" ? (
                       <>
                         <CheckIcon className="h-3.5 w-3.5 text-[#f2cb7e]" />
                         Copied
@@ -141,21 +148,21 @@ export default function ContactSection() {
 
                 <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 p-3.5">
                   <div>
-                    <p className="text-xs text-[#cfe0d5]">Mobile Field Dispatch</p>
+                    <p className="text-xs text-[#cfe0d5]">24/7 Emergency Calving &amp; Field Line</p>
                     <a
-                      href={`tel:${DOCTOR_PROFILE.secondaryPhone.replace(/\s+/g, "")}`}
+                      href={`tel:${AGENCY_PROFILE.emergencyPhone.replace(/\s+/g, "")}`}
                       className="mt-0.5 inline-flex items-center gap-2 font-mono text-base font-semibold text-white hover:underline"
                     >
                       <PhoneIcon className="h-4 w-4 text-[#f2cb7e]" />
-                      {DOCTOR_PROFILE.secondaryPhone}
+                      {AGENCY_PROFILE.emergencyPhone}
                     </a>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy("phone2", DOCTOR_PROFILE.secondaryPhone)}
+                    onClick={() => handleCopy("agency-phone2", AGENCY_PROFILE.emergencyPhone)}
                     className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-white/25"
                   >
-                    {copiedKey === "phone2" ? (
+                    {copiedKey === "agency-phone2" ? (
                       <>
                         <CheckIcon className="h-3.5 w-3.5 text-[#f2cb7e]" />
                         Copied
@@ -172,26 +179,26 @@ export default function ContactSection() {
 
               <div className="mt-5 border-t border-white/15 pt-5">
                 <p className="font-mono text-xs font-semibold tracking-wider text-[#f2cb7e] uppercase">
-                  Official Email Addresses
+                  Agency Email Desks
                 </p>
                 <div className="mt-3 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 p-3.5">
                     <div className="min-w-0">
-                      <p className="text-xs text-[#cfe0d5]">Direct Doctor Email</p>
+                      <p className="text-xs text-[#cfe0d5]">General Agency Inquiries</p>
                       <a
-                        href={`mailto:${DOCTOR_PROFILE.primaryEmail}`}
+                        href={`mailto:${AGENCY_PROFILE.generalEmail}`}
                         className="mt-0.5 flex items-center gap-2 truncate text-sm font-semibold text-white hover:underline"
                       >
                         <MailIcon className="h-4 w-4 shrink-0 text-[#f2cb7e]" />
-                        <span className="truncate">{DOCTOR_PROFILE.primaryEmail}</span>
+                        <span className="truncate">{AGENCY_PROFILE.generalEmail}</span>
                       </a>
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleCopy("email1", DOCTOR_PROFILE.primaryEmail)}
+                      onClick={() => handleCopy("agency-email1", AGENCY_PROFILE.generalEmail)}
                       className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-white/25"
                     >
-                      {copiedKey === "email1" ? (
+                      {copiedKey === "agency-email1" ? (
                         <>
                           <CheckIcon className="h-3.5 w-3.5 text-[#f2cb7e]" />
                           Copied
@@ -207,21 +214,21 @@ export default function ContactSection() {
 
                   <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 p-3.5">
                     <div className="min-w-0">
-                      <p className="text-xs text-[#cfe0d5]">Breeding &amp; AI Bookings</p>
+                      <p className="text-xs text-[#cfe0d5]">Cow Breeding &amp; AI Bookings</p>
                       <a
-                        href={`mailto:${DOCTOR_PROFILE.breedingEmail}`}
+                        href={`mailto:${AGENCY_PROFILE.breedingEmail}`}
                         className="mt-0.5 flex items-center gap-2 truncate text-sm font-semibold text-white hover:underline"
                       >
                         <MailIcon className="h-4 w-4 shrink-0 text-[#f2cb7e]" />
-                        <span className="truncate">{DOCTOR_PROFILE.breedingEmail}</span>
+                        <span className="truncate">{AGENCY_PROFILE.breedingEmail}</span>
                       </a>
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleCopy("email2", DOCTOR_PROFILE.breedingEmail)}
+                      onClick={() => handleCopy("agency-email2", AGENCY_PROFILE.breedingEmail)}
                       className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-white/25"
                     >
-                      {copiedKey === "email2" ? (
+                      {copiedKey === "agency-email2" ? (
                         <>
                           <CheckIcon className="h-3.5 w-3.5 text-[#f2cb7e]" />
                           Copied
@@ -244,21 +251,23 @@ export default function ContactSection() {
                   <MapPinIcon className="h-5 w-5" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#143326]">Clinic Base &amp; Hours</h3>
-                  <p className="mt-1 text-sm text-[#35433b]">{DOCTOR_PROFILE.address}</p>
-                  <p className="mt-2 font-mono text-xs text-[#5b6961]">{DOCTOR_PROFILE.hours}</p>
+                  <h3 className="text-sm font-semibold text-[#143326]">
+                    Agency Headquarters &amp; Dispatch Hours
+                  </h3>
+                  <p className="mt-1 text-sm text-[#35433b]">{AGENCY_PROFILE.headquarters}</p>
+                  <p className="mt-2 font-mono text-xs text-[#5b6961]">{AGENCY_PROFILE.hours}</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Interactive Farm Visit Booking Form */}
+          {/* Interactive Agency Farm Visit Booking Form */}
           <div className="rounded-2xl border border-[#dfd8ca] bg-[#f7f5ef]/70 p-6 sm:p-8 lg:col-span-7">
             <h3 className="font-display text-2xl font-semibold text-[#143326]">
-              Request a Farm Visit or Breeding Consultation
+              Book an Agency Farm Visit or Breeding Campaign
             </h3>
             <p className="mt-1 text-sm text-[#49574f]">
-              Fill in your herd details below to prepare your visit summary for WhatsApp or email.
+              Submit your ranch details to dispatch the right veterinary team—or optionally select a preferred specialist.
             </p>
 
             {submitted ? (
@@ -268,11 +277,11 @@ export default function ContactSection() {
                     <CheckIcon className="h-4 w-4" />
                   </span>
                   <h4 className="font-display text-lg font-semibold">
-                    Consultation Summary Ready for Dr. Yusuf Salihu
+                    Agency Dispatch Summary Ready
                   </h4>
                 </div>
                 <p className="mt-2 text-sm text-[#435149]">
-                  Send your prepared request directly via WhatsApp or Email for rapid scheduling:
+                  Send your prepared request directly to our central agency WhatsApp or Email desk:
                 </p>
 
                 <pre className="mt-4 overflow-x-auto rounded-xl border border-[#dfd8ca] bg-[#f7f5ef] p-4 font-mono text-xs leading-relaxed text-[#18231d] whitespace-pre-wrap">
@@ -286,13 +295,13 @@ export default function ContactSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-full bg-[#143326] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1f4d3a]"
                   >
-                    Send via WhatsApp
+                    Send to Agency WhatsApp
                   </a>
                   <a
                     href={mailtoHref}
                     className="inline-flex items-center justify-center rounded-full border border-[#143326] bg-white px-5 py-2.5 text-sm font-semibold text-[#143326] hover:bg-[#efeae0]"
                   >
-                    Send via Email
+                    Send to Agency Email
                   </a>
                   <button
                     type="button"
@@ -418,6 +427,27 @@ export default function ContactSection() {
                 </div>
 
                 <div className="sm:col-span-2">
+                  <label htmlFor="preferredSpecialist" className="block text-xs font-semibold text-[#18231d]">
+                    Dispatch Routing (Agency-Wide by Default)
+                  </label>
+                  <select
+                    id="preferredSpecialist"
+                    value={form.preferredSpecialist}
+                    onChange={(e) => setForm({ ...form, preferredSpecialist: e.target.value })}
+                    className="mt-1.5 w-full rounded-xl border border-[#d6cfc0] bg-white px-3.5 py-2.5 text-sm text-[#18231d] focus:border-[#143326] focus:outline-none"
+                  >
+                    <option value="Agency Dispatch — Next Available Specialist">
+                      Agency Dispatch — Assign Next Available Specialist (Recommended)
+                    </option>
+                    {PROFESSIONALS.map((prof) => (
+                      <option key={prof.id} value={`${prof.name} (${prof.specialtySummary})`}>
+                        Request {prof.name} — {prof.specialtySummary}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
                   <label htmlFor="notes" className="block text-xs font-semibold text-[#18231d]">
                     Cattle Breed &amp; Clinical Notes
                   </label>
@@ -436,7 +466,7 @@ export default function ContactSection() {
                     type="submit"
                     className="w-full rounded-full bg-[#143326] px-6 py-3.5 text-sm font-semibold text-[#f7f5ef] shadow-sm transition-colors hover:bg-[#1f4d3a] sm:w-auto"
                   >
-                    Prepare Farm Visit Request
+                    Prepare Agency Dispatch Request
                   </button>
                 </div>
               </form>

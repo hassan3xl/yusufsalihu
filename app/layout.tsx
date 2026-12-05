@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Dr. Yusuf Salihu, DVM | Livestock & Cow Breeding Veterinarian — Adamawa State, Nigeria",
+  title:
+    "Salihu Veterinary & Livestock Agency | Cow Breeding & Cattle Care — Adamawa State, Nigeria",
   description:
-    "Specialist cattle health, cow breeding, artificial insemination, portable ultrasound pregnancy scans, and herd care by Dr. Yusuf Salihu across Yola, Mubi, Numan, Ganye, and all of Adamawa State, Nigeria.",
+    "Multidisciplinary livestock veterinary agency founded by Dr. Yusuf Salihu in Adamawa State, Nigeria. Specialist cow breeding, artificial insemination, ultrasound pregnancy scans, bovine surgery, and herd vaccination across Yola, Mubi, Numan, and Ganye.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

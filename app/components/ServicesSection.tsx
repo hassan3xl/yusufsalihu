@@ -3,7 +3,10 @@ import { ServiceIcon, CheckIcon } from "./Icons";
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="border-b border-[#dfd8ca] bg-white py-16 md:py-20">
+    <section
+      id="services"
+      className="border-b border-[#dfd8ca] bg-white py-16 md:py-20"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -14,9 +17,6 @@ export default function ServicesSection() {
               Comprehensive Care Built for Nigerian Cattle Herds
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#4f5d55]">
-            From planned cow breeding and pregnancy ultrasonography to cold-chain vaccination and calving emergencies, every service is delivered directly at your ranch or kraal.
-          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -40,15 +40,6 @@ export default function ServicesSection() {
                   >
                     <ServiceIcon name={service.icon} className="h-6 w-6" />
                   </div>
-                  <span
-                    className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider ${
-                      service.featured
-                        ? "bg-white/15 text-[#f2cb7e]"
-                        : "bg-[#efeae0] text-[#4c5b52]"
-                    }`}
-                  >
-                    {service.tag}
-                  </span>
                 </div>
 
                 <h3

@@ -18,6 +18,7 @@ export interface ProofItem {
   location: string;
   dateLabel: string;
   breed: string;
+  leadSpecialist: string;
   outcome: string;
   summary: string;
   imageSrc: string;
@@ -34,18 +35,37 @@ export interface BreedingStep {
   metric: string;
 }
 
-export const DOCTOR_PROFILE = {
-  name: "Dr. Yusuf Salihu",
-  credentials: "DVM, MVSc (Theriogenology)",
-  role: "Specialist Livestock & Bovine Veterinarian",
-  location: "Yola, Adamawa State, Nigeria",
-  address: "Plot 14, Karewa Veterinary & Livestock Corridor, Jimeta–Yola, Adamawa State",
-  primaryPhone: "+234 803 412 8950",
-  primaryPhoneRaw: "2348034128950",
-  secondaryPhone: "+234 809 745 3120",
-  primaryEmail: "dr.yusuf@salihuvetadamawa.ng",
+export interface ProfessionalProfile {
+  id: string;
+  name: string;
+  credentials: string;
+  role: string;
+  isLead?: boolean;
+  specialtySummary: string;
+  bio: string;
+  photoSrc: string;
+  phone: string;
+  phoneRaw: string;
+  email: string;
+  zones: string[];
+  languages: string[];
+  focusAreas: string[];
+}
+
+export const AGENCY_PROFILE = {
+  name: "Salihu Veterinary & Livestock Agency",
+  shortName: "Salihu Vet Agency",
+  tagline: "Bovine Breeding, Herd Health & Mobile Ranch Care",
+  location: "Adamawa State, Nigeria",
+  headquarters:
+    "Plot 14, Karewa Veterinary & Livestock Corridor, Jimeta–Yola, Adamawa State, Nigeria",
+  dispatchPhone: "+234 803 400 7210",
+  dispatchPhoneRaw: "2348034007210",
+  emergencyPhone: "+234 809 745 3120",
+  emergencyPhoneRaw: "2348097453120",
+  generalEmail: "contact@salihuvetadamawa.ng",
   breedingEmail: "breeding@salihuvetadamawa.ng",
-  hours: "Mon – Sat: 7:00 AM – 6:00 PM WAT (24/7 Calving & Acute Emergencies)",
+  hours: "Mon – Sat: 7:00 AM – 6:00 PM WAT (24/7 Emergency Calving & Ranch Dispatch)",
   languages: ["English", "Hausa", "Fulfulde"],
   lgasServed: [
     "Yola North & Yola South",
@@ -58,19 +78,99 @@ export const DOCTOR_PROFILE = {
   ],
 };
 
+export const PROFESSIONALS: ProfessionalProfile[] = [
+  {
+    id: "dr-yusuf-salihu",
+    name: "Dr. Yusuf Salihu",
+    credentials: "DVM, MVSc (Theriogenology)",
+    role: "Founder & Lead Bovine Reproduction Specialist",
+    isLead: true,
+    specialtySummary: "Cow Breeding, Artificial Insemination & Ultrasound",
+    bio: "Founder of Salihu Veterinary & Livestock Agency. Dr. Yusuf leads timed Artificial Insemination programs, estrus synchronization, 35-day portable ultrasound pregnancy verification, and breeding soundness audits across Adamawa State.",
+    photoSrc: "/images/dr-yusuf-portrait.jpg",
+    phone: "+234 803 412 8950",
+    phoneRaw: "2348034128950",
+    email: "dr.yusuf@salihuvetadamawa.ng",
+    zones: ["Yola North & South", "Girei", "Fufore", "Mayo-Belwa"],
+    languages: ["English", "Hausa", "Fulfulde"],
+    focusAreas: [
+      "Timed AI & Estrus Sync",
+      "Ultrasound Pregnancy Scans",
+      "Bull Soundness Evaluation",
+    ],
+  },
+  {
+    id: "dr-amina-bello",
+    name: "Dr. Amina Bello",
+    credentials: "DVM, MPVM (Preventive Vet Medicine)",
+    role: "Senior Herd Health & Biosecurity Veterinarian",
+    specialtySummary: "Cold-Chain Vaccination & Disease Surveillance",
+    bio: "Heads large-herd immunization campaigns, brucellosis and reproductive disease screening, cold-chain vaccine logistics, and dry-season nutrition planning for dairy cooperatives and pastoralist camps.",
+    photoSrc: "/images/dr-amina-portrait.jpg",
+    phone: "+234 806 529 1408",
+    phoneRaw: "2348065291408",
+    email: "dr.amina@salihuvetadamawa.ng",
+    zones: ["Song", "Gombi", "Hong", "Girei"],
+    languages: ["English", "Hausa", "Fulfulde"],
+    focusAreas: [
+      "CBPP, FMD & Blackleg Drives",
+      "Brucellosis & Mastitis Control",
+      "Calf Survival Protocols",
+    ],
+  },
+  {
+    id: "dr-ibrahim-danjuma",
+    name: "Dr. Ibrahim Danjuma",
+    credentials: "DVM, MVSc (Veterinary Surgery)",
+    role: "Bovine Surgeon & Obstetric Specialist",
+    specialtySummary: "Calving Emergencies, Dystocia & Field Surgery",
+    bio: "Leads emergency mobile surgical and obstetric interventions across Southern and Northern Adamawa, handling difficult calvings, caesarean deliveries, acute bloat, and wound recovery on-site.",
+    photoSrc: "/images/dr-ibrahim-portrait.jpg",
+    phone: "+234 809 745 3120",
+    phoneRaw: "2348097453120",
+    email: "dr.ibrahim@salihuvetadamawa.ng",
+    zones: ["Numan & Demsa", "Ganye & Jada", "Mubi North & South"],
+    languages: ["English", "Hausa"],
+    focusAreas: [
+      "24/7 Calving & Dystocia Care",
+      "Rumenotomy & Wound Surgery",
+      "Post-Partum Recovery",
+    ],
+  },
+  {
+    id: "sadiq-umar",
+    name: "Sadiq Umar",
+    credentials: "HND Animal Health & Certified AI Technician",
+    role: "Senior AI Technician & Herd Records Coordinator",
+    specialtySummary: "Heat Detection, Crush Restraint & Ear-Tag Registry",
+    bio: "Coordinates ranch-level heat observation, liquid-nitrogen semen tank readiness, ear-tag herd identification, and photo/video documentation for every breeding cycle.",
+    photoSrc: "/images/sadiq-umar-portrait.jpg",
+    phone: "+234 812 308 6641",
+    phoneRaw: "2348123086641",
+    email: "sadiq.umar@salihuvetadamawa.ng",
+    zones: ["Yola Corridor", "Fufore", "Mayo-Belwa"],
+    languages: ["Hausa", "Fulfulde", "English"],
+    focusAreas: [
+      "Heat Detection & Crush Setup",
+      "Ear-Tag & Calving Logs",
+      "Field Photo/Video Proof",
+    ],
+  },
+];
+
 export const SERVICES: ServiceItem[] = [
   {
     id: "cow-breeding",
     title: "Cow Breeding & Artificial Insemination",
-    tag: "Core Specialty",
+    tag: "Flagship Agency Service",
     featured: true,
     icon: "breeding",
     description:
-      "Structured reproductive programs combining estrus synchronization, timed Artificial Insemination (AI), and vetted genetics to improve milk yield, calf birth weights, and herd fertility.",
+      "Structured reproductive programs run by our theriogenology team—combining estrus synchronization, timed Artificial Insemination (AI), and vetted genetics for higher milk yields and heavier calves.",
     highlights: [
       "Timed AI for Bunaji, Adamawa Gudali & dairy crossbreeds",
       "Strict liquid-nitrogen semen handling & hygiene",
-      "Ovarian cyclicity & heat-detection advisory",
+      "Ovarian cyclicity & heat-detection supervision",
     ],
   },
   {
@@ -105,7 +205,7 @@ export const SERVICES: ServiceItem[] = [
     tag: "Obstetrics",
     icon: "calving",
     description:
-      "Rapid mobile obstetric response for difficult calvings (dystocia), retained placenta treatment, uterine health recovery, and newborn calf vitality.",
+      "Rapid mobile obstetric response across Adamawa LGAs for difficult calvings (dystocia), retained placenta treatment, uterine recovery, and newborn calf vitality.",
     highlights: [
       "24/7 emergency calving & caesarean readiness",
       "Newborn navel antisepsis & colostrum guidance",
@@ -185,6 +285,7 @@ export const PROOF_ITEMS: ProofItem[] = [
     location: "Yola North & Girei Corridor, Adamawa",
     dateLabel: "Field Case Reel • 2026",
     breed: "Adamawa Gudali & White Fulani (Bunaji)",
+    leadSpecialist: "Dr. Yusuf Salihu & Sadiq Umar",
     outcome: "Confirmed 35-day pregnancies & healthy ear-tagged calf crop",
     duration: "00:12",
     imageSrc: "/images/proof-ai-breeding.jpg",
@@ -201,6 +302,7 @@ export const PROOF_ITEMS: ProofItem[] = [
     location: "Mayo-Belwa & Mubi Ranch Network, Adamawa",
     dateLabel: "Herd Protocol Reel • 2026",
     breed: "Adamawa Gudali, Bunaji & Red Bororo",
+    leadSpecialist: "Dr. Yusuf Salihu & Dr. Amina Bello",
     outcome: "Cleared breeding sires & cold-chain herd immunization",
     duration: "00:12",
     imageSrc: "/images/proof-breeding-bull.jpg",
@@ -217,6 +319,7 @@ export const PROOF_ITEMS: ProofItem[] = [
     location: "Girei Livestock Farm, Adamawa",
     dateLabel: "March 2026",
     breed: "Adamawa Gudali",
+    leadSpecialist: "Dr. Yusuf Salihu, DVM",
     outcome: "35-day viable pregnancy confirmed on monitor",
     imageSrc: "/images/proof-ai-breeding.jpg",
     summary:
@@ -231,6 +334,7 @@ export const PROOF_ITEMS: ProofItem[] = [
     location: "Fufore Grazing Reserve, Adamawa",
     dateLabel: "February 2026",
     breed: "White Fulani & F1 Dairy Crossbred",
+    leadSpecialist: "Dr. Yusuf Salihu & Dr. Ibrahim Danjuma",
     outcome: "3 healthy tagged calves thriving alongside dams",
     imageSrc: "/images/proof-healthy-calves.jpg",
     summary:
@@ -245,6 +349,7 @@ export const PROOF_ITEMS: ProofItem[] = [
     location: "Mayo-Belwa Breeding Ranch, Adamawa",
     dateLabel: "January 2026",
     breed: "Adamawa Gudali Sire",
+    leadSpecialist: "Dr. Yusuf Salihu, DVM",
     outcome: "Passed Breeding Soundness Exam (>80% progressive motility)",
     imageSrc: "/images/proof-breeding-bull.jpg",
     summary:
@@ -259,9 +364,10 @@ export const PROOF_ITEMS: ProofItem[] = [
     location: "Song–Gombi Cattle Corridor, Adamawa",
     dateLabel: "February 2026",
     breed: "Bunaji & Red Bororo Herd (120 Head)",
+    leadSpecialist: "Dr. Amina Bello, DVM",
     outcome: "Full dry-season immunization & mineral boost completed",
     imageSrc: "/images/proof-herd-vaccination.jpg",
     summary:
-      "Mobile veterinary team verifying vaccine vial temperature inside an insulated field cooler before inoculating a pastoral breeding herd.",
+      "Agency mobile veterinary team verifying vaccine vial temperature inside an insulated field cooler before inoculating a pastoral breeding herd.",
   },
 ];

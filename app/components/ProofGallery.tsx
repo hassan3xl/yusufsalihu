@@ -43,13 +43,13 @@ export default function ProofGallery() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold tracking-widest text-[#c2882b] uppercase">
-              Verified Field Evidence
+              Verified Agency Field Evidence
             </p>
             <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#143326] sm:text-4xl">
               Cow Breeding &amp; Herd Proof — Photos &amp; Field Videos
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#49574f] sm:text-base">
-              Real field documentation from cattle ranches and pastoralist herds across Adamawa State — covering ultrasound pregnancy scans, cleared breeding bulls, synchronized calving results, and herd vaccination drives.
+              Documented field interventions carried out by our agency&apos;s veterinary specialists across Adamawa State—covering ultrasound pregnancy scans, cleared breeding bulls, synchronized calving results, and herd vaccination drives.
             </p>
           </div>
 
@@ -140,6 +140,9 @@ export default function ProofGallery() {
                     <p className="mt-2 text-sm leading-relaxed text-[#435149]">{item.summary}</p>
                     <div className="mt-4 flex flex-wrap gap-2 border-t border-[#dfd8ca] pt-3 text-xs">
                       <span className="rounded-md bg-white px-2.5 py-1 font-medium text-[#18231d]">
+                        Lead: {item.leadSpecialist}
+                      </span>
+                      <span className="rounded-md bg-white px-2.5 py-1 font-medium text-[#18231d]">
                         Breed: {item.breed}
                       </span>
                       <span className="rounded-md bg-[#143326]/10 px-2.5 py-1 font-semibold text-[#143326]">
@@ -212,6 +215,9 @@ export default function ProofGallery() {
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-[#435149]">{item.summary}</p>
                     <div className="mt-4 flex flex-wrap gap-2 border-t border-[#dfd8ca] pt-3 text-xs">
+                      <span className="rounded-md bg-white px-2.5 py-1 font-medium text-[#18231d]">
+                        {item.leadSpecialist}
+                      </span>
                       <span className="rounded-md bg-white px-2.5 py-1 font-medium text-[#18231d]">
                         {item.breed}
                       </span>
@@ -292,7 +298,13 @@ export default function ProofGallery() {
                 {selectedItem.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#35433b]">{selectedItem.summary}</p>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-[#dfd8ca] bg-white p-3.5">
+                  <p className="font-mono text-[11px] text-[#6d7a72] uppercase">Lead Specialist</p>
+                  <p className="mt-1 text-sm font-semibold text-[#18231d]">
+                    {selectedItem.leadSpecialist}
+                  </p>
+                </div>
                 <div className="rounded-xl border border-[#dfd8ca] bg-white p-3.5">
                   <p className="font-mono text-[11px] text-[#6d7a72] uppercase">Cattle Breed</p>
                   <p className="mt-1 text-sm font-semibold text-[#18231d]">{selectedItem.breed}</p>
