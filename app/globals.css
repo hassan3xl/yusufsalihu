@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f5ef;
-  --foreground: #18231d;
+  --background: #ffffff;
+  --foreground: #0f172a;
   --surface: #ffffff;
-  --surface-muted: #efeae0;
-  --pine: #143326;
-  --pine-light: #1f4d3a;
-  --gold: #c2882b;
-  --border: #dfd8ca;
+  --surface-muted: #f8fafc;
+  --primary: #15803d;
+  --primary-dark: #166534;
+  --border: #e2e8f0;
   --font-sans-stack: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display-stack: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --font-mono-stack: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
@@ -18,7 +16,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans-stack);
-  --font-display: var(--font-display-stack);
   --font-mono: var(--font-mono-stack);
 }
 
@@ -31,8 +28,4 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans-stack);
   overflow-x: hidden;
-}
-
-.font-display {
-  font-family: var(--font-display-stack);
 }

@@ -1,33 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { BrandMark, PhoneIcon, CloseIcon } from "./Icons";
+import { BrandMark, CloseIcon } from "./Icons";
 import { AGENCY_PROFILE } from "../lib/clinic-data";
 
 const NAV_LINKS = [
   { href: "#services", label: "Services" },
-  { href: "#breeding", label: "Cow Breeding" },
-  { href: "#proof", label: "Proof Gallery" },
-  { href: "#professionals", label: "Professionals" },
-  { href: "#contact", label: "Contact Agency" },
+  { href: "#breeding", label: "Breeding" },
+  { href: "#proof", label: "Field Proof" },
+  { href: "#professionals", label: "Team" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#dfd8ca]/80 bg-[#f7f5ef]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-3">
-          <BrandMark className="h-10 w-10 shrink-0" />
-          <div>
-            <span className="font-display block text-base font-semibold tracking-tight text-[#143326] sm:text-lg">
-              {AGENCY_PROFILE.shortName}
-            </span>
-            <span className="block text-[11px] font-medium tracking-wide text-[#526058] uppercase">
-              Livestock &amp; Bovine Care • Adamawa
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <a href="#top" className="flex items-center gap-2.5">
+          <BrandMark className="h-9 w-9 shrink-0" />
+          <span className="text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
+            {AGENCY_PROFILE.shortName}
+          </span>
         </a>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
@@ -35,33 +30,26 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#2c3a32] transition-colors hover:text-[#143326]"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-green-700"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href={`tel:${AGENCY_PROFILE.dispatchPhone.replace(/\s+/g, "")}`}
-            className="inline-flex items-center gap-2 rounded-full border border-[#cfc6b4] bg-white px-3.5 py-2 text-xs font-semibold text-[#143326] transition-colors hover:border-[#143326]"
-          >
-            <PhoneIcon className="h-3.5 w-3.5 text-[#c2882b]" />
-            {AGENCY_PROFILE.dispatchPhone}
-          </a>
+        <div className="hidden md:block">
           <a
             href="#contact"
-            className="rounded-full bg-[#143326] px-4 py-2 text-sm font-semibold text-[#f7f5ef] shadow-sm transition-colors hover:bg-[#1f4d3a]"
+            className="rounded-lg bg-green-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-green-800"
           >
-            Book Agency Dispatch
+            Schedule Dispatch
           </a>
         </div>
 
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-[#d6cfc0] bg-white p-2 text-[#143326] md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 md:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
@@ -76,34 +64,25 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#dfd8ca] bg-[#f7f5ef] px-4 pb-5 pt-3 md:hidden">
-          <div className="flex flex-col gap-3">
+        <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 md:hidden">
+          <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-[#18231d] hover:bg-[#efeae0]"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-green-700"
               >
                 {link.label}
               </a>
             ))}
-            <div className="mt-2 flex flex-col gap-2 border-t border-[#dfd8ca] pt-3">
-              <a
-                href={`tel:${AGENCY_PROFILE.dispatchPhone.replace(/\s+/g, "")}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cfc6b4] bg-white px-4 py-2.5 text-sm font-semibold text-[#143326]"
-              >
-                <PhoneIcon className="h-4 w-4 text-[#c2882b]" />
-                Agency Desk: {AGENCY_PROFILE.dispatchPhone}
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-full bg-[#143326] px-4 py-2.5 text-center text-sm font-semibold text-[#f7f5ef]"
-              >
-                Book Agency Dispatch
-              </a>
-            </div>
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="mt-3 rounded-lg bg-green-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-green-800"
+            >
+              Schedule Dispatch
+            </a>
           </div>
         </div>
       )}

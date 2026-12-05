@@ -9,20 +9,20 @@ export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="40" height="40" rx="10" fill="#143326" />
+      <rect width="40" height="40" rx="10" fill="#166534" />
       <path
         d="M11 11C11 15.5 14 19 20 19C26 19 29 15.5 29 11"
-        stroke="#C2882B"
+        stroke="#94A3B8"
         strokeWidth="2.4"
         strokeLinecap="round"
       />
       <path
         d="M20 15V29M14.5 23.5H25.5"
-        stroke="#F7F5EF"
+        stroke="#F8FAFC"
         strokeWidth="2.4"
         strokeLinecap="round"
       />
-      <circle cx="20" cy="11.5" r="2" fill="#C2882B" />
+      <circle cx="20" cy="11.5" r="2" fill="#4ADE80" />
     </svg>
   );
 }
